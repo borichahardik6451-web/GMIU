@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spa Registration & Login</title>
+  <style>
+    /* General Styling */
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: url('https://images.unsplash.com/photo-1583337130417-dde989dc7475') no-repeat center center/cover;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    /* Overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    /* Form Container */
+    .form-container {
+      background: rgba(15, 15, 15, 0.92);
+      padding: 40px 50px;
+      border-radius: 20px;
+      max-width: 650px;
+      width: 100%;
+      color: #fff;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.7), 0 0 20px rgba(218,165,32,0.3);
+      border: 1.5px solid goldenrod;
+      animation: fadeIn 1.5s ease;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Tabs */
+    .tab-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 25px;
+    }
+    .tab-buttons button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      margin: 0 5px;
+      font-weight: bold;
+      background: #333;
+      color: goldenrod;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .tab-buttons button.active {
+      background: linear-gradient(90deg, goldenrod, #d4af37);
+      color: #000;
+    }
+
+    /* Headings */
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: goldenrod;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 26px;
+      animation: glow 2s infinite alternate;
+    }
+
+    /* Form Groups */
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #f5d36a;
+    }
+    .form-group input, 
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      background: #222;
+      color: #fff;
+      transition: 0.3s ease;
+    }
+    .form-group input:focus, 
+    .form-group select:focus,
+    .form-group textarea:focus {
+      box-shadow: 0 0 12px goldenrod;
+      background: #2a2a2a;
+    }
+
+    /* Radio */
+    .form-group input[type="radio"] {
+      width: auto;
+      margin-right: 5px;
+    }
+
+    /* Textarea */
+    .form-group textarea {
+      resize: none;
+      height: 100px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(90deg, goldenrod, #d4af37);
+      color: #000;
+      font-weight: bold;
+      padding: 14px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px goldenrod;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px goldenrod; }
+      to { text-shadow: 0 0 20px #f5d36a, 0 0 30px goldenrod; }
+    }
+
+    /* Hide forms initially */
+    .form-content { display: none; }
+    .form-content.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <!-- Tab Buttons -->
+    <div class="tab-buttons">
+      <button id="regTab" class="active">Register</button>
+      <button id="loginTab">Login</button>
+    </div>
+
+    <!-- Registration Form -->
+    <div id="registrationForm" class="form-content active">
+      <h2>Spa Registration</h2>
+      <form>
+        <div class="form-group">
+          <label for="name">Full Name:</label>
+          <input type="text" id="name" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address:</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number:</label>
+          <input type="tel" id="phone" placeholder="+91 9876543210" required>
+        </div>
+        <div class="form-group">
+          <label>Gender:</label>
+          <input type="radio" name="gender" value="male" required> Male
+          <input type="radio" name="gender" value="female" required> Female
+          <input type="radio" name="gender" value="other" required> Other
+        </div>
+
+        <div class="form-group">
+          <label for="address">Address:</label>
+          <input type="text" id="address" placeholder="Street / Apartment" required>
+        </div>
+        <div class="form-group">
+          <label for="city">City:</label>
+          <input type="text" id="city" placeholder="Enter your city" required>
+        </div>
+        <div class="form-group">
+          <label for="state">State:</label>
+          <input type="text" id="state" placeholder="Enter your state" required>
+        </div>
+        <div class="form-group">
+          <label for="country">Country:</label>
+          <select id="country" required>
+            <option value="">-- Select Country --</option>
+            <option>India</option>
+            <option>USA</option>
+            <option>UK</option>
+            <option>Canada</option>
+            <option>Australia</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="zip">Postal Code:</label>
+          <input type="text" id="zip" placeholder="Enter postal/ZIP code" required>
+        </div>
+
+        <div class="form-group">
+          <label for="service">Preferred Service:</label>
+          <select id="service" required>
+            <option value="">-- Select Service --</option>
+            <option>Massage Therapy</option>
+            <option>Skin Care</option>
+            <option>Hydro Therapy</option>
+            <option>Aromatherapy</option>
+            <option>Wellness Package</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="date">Preferred Date:</label>
+          <input type="date" id="date" required>
+        </div>
+        <div class="form-group">
+          <label for="time">Preferred Time:</label>
+          <input type="time" id="time" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Additional Notes:</label>
+          <textarea id="message" placeholder="Any special requests?"></textarea>
+        </div>
+
+        <button type="submit" class="btn">Register Now</button>
+      </form>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginForm" class="form-content">
+      <h2>Member Login</h2>
+      <form>
+        <div class="form-group">
+          <label for="login-email">Email Address:</label>
+          <input type="email" id="login-email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password:</label>
+          <input type="password" id="login-password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching
+    const regTab = document.getElementById("regTab");
+    const loginTab = document.getElementById("loginTab");
+    const regForm = document.getElementById("registrationForm");
+    const loginForm = document.getElementById("loginForm");
+
+    regTab.addEventListener("click", () => {
+      regTab.classList.add("active");
+      loginTab.classList.remove("active");
+      regForm.classList.add("active");
+      loginForm.classList.remove("active");
+    });
+
+    loginTab.addEventListener("click", () => {
+      loginTab.classList.add("active");
+      regTab.classList.remove("active");
+      loginForm.classList.add("active");
+      regForm.classList.remove("active");
+    });
+  </script>
+</body>
+</html>

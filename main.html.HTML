@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RIM JHIM SPA HEALTH& WELLNESS</title>
+  <style>
+    /* GLOBAL STYLES */
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+      scroll-behavior: smooth;
+    }
+    body {
+      background: #faf9f6;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* COLORS & LUXURY THEME */
+    :root {
+      --gold: #d4af37;
+      --dark: #1c1c1c;
+      --light: #faf9f6;
+    }
+
+    /* HEADER */
+    header {
+      background: rgba(28,28,28,0.95);
+      padding: 20px 60px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      font-size: 28px;
+      color: var(--gold);
+      font-family: 'Georgia', serif;
+      letter-spacing: 2px;
+    }
+    nav a {
+      text-decoration: none;
+      color: white;
+      margin: 0 18px;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), 
+        url('https://images.unsplash.com/photo-1599058917212-d750089bc09f') no-repeat center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      padding: 20px;
+    }
+    .hero h2 {
+      font-size: 60px;
+      letter-spacing: 2px;
+      font-family: 'Georgia', serif;
+      animation: fadeInDown 2s ease;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 22px;
+      max-width: 700px;
+      margin: 0 auto;
+      animation: fadeInUp 2s ease;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 35px;
+      padding: 15px 40px;
+      background: var(--gold);
+      color: #000;
+      font-weight: bold;
+      border-radius: 40px;
+      text-decoration: none;
+      font-size: 18px;
+      letter-spacing: 1px;
+      transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+    .btn:hover {
+      transform: scale(1.1);
+      background: #e5c462;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    /* SECTION BASE */
+    section {
+      padding: 100px 60px;
+    }
+    section h2 {
+      text-align: center;
+      font-size: 40px;
+      margin-bottom: 20px;
+      color: var(--gold);
+      font-family: 'Georgia', serif;
+      letter-spacing: 1px;
+    }
+    section p.intro {
+      text-align: center;
+      font-size: 18px;
+      max-width: 800px;
+      margin: 0 auto 50px auto;
+      color: #555;
+    }
+
+    /* SERVICES */
+    .services {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: #fff;
+      color: #000;
+      padding: 30px;
+      border-radius: 15px;
+      width: 300px;
+      margin: 20px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: zoomIn 1.5s;
+    }
+    .card h3 {
+      color: var(--gold);
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    }
+
+    /* PHILOSOPHY */
+    .philosophy {
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+      padding: 80px 40px;
+    }
+    .philosophy h2 {
+      color: var(--gold);
+    }
+    .philosophy p {
+      max-width: 800px;
+      margin: 20px auto;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    /* PRICING */
+    .pricing {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .price-card {
+      background: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 15px;
+      padding: 40px;
+      width: 280px;
+      margin: 20px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .price-card h3 {
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .price-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    /* TEAM */
+    .team {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .team-member {
+      text-align: center;
+      margin: 20px;
+    }
+    .team-member img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid var(--gold);
+      margin-bottom: 15px;
+    }
+    .team-member h4 {
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    /* GALLERY */
+    .gallery {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .gallery img {
+      width: 320px;
+      height: 220px;
+      object-fit: cover;
+      margin: 12px;
+      border-radius: 15px;
+      transition: transform 0.3s, filter 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.07);
+      filter: brightness(1.1);
+    }
+
+    /* CONTACT */
+    .contact {
+      text-align: center;
+    }
+    .contact form {
+      margin-top: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .contact input, .contact textarea {
+      margin: 12px 0;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    .contact button {
+      padding: 15px;
+      background: var(--gold);
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .contact button:hover {
+      background: #e5c462;
+    }
+/* POPUP */
+.popup-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.8);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:2000;
+}
+.popup{
+  background:#fff;
+  padding:40px;
+  border-radius:15px;
+  text-align:center;
+  animation:zoom 0.6s;
+}
+.popup button{
+  margin-top:20px;
+  padding:10px 30px;
+  background:var(--gold);
+  border:none;
+}
+/* POPUP OVERLAY */
+.popup-overlay{
+  position:fixed;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  background:rgba(0,0,0,0.75);
+  z-index:3000;
+}
+
+/* SPA BACKGROUND POPUP */
+.popup{
+  width:420px;
+  padding:45px 30px;
+  border-radius:20px;
+  text-align:center;
+  color:#fff;
+  background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.75)),
+    url("https://images.unsplash.com/photo-1544161515-4ab6ce6db874") center/cover;
+  box-shadow:0 25px 50px rgba(0,0,0,.6);
+  animation:spaPopup .8s ease;
+}
+
+.popup h2{
+  color:var(--gold);
+  font-family:Georgia,serif;
+  margin-bottom:15px;
+}
+.popup p{
+  font-size:17px;
+  line-height:1.6;
+}
+.popup button{
+  margin-top:20px;
+  padding:12px 32px;
+  background:var(--gold);
+  border:none;
+  border-radius:30px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+
+    /* FOOTER */
+    footer {
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 14px;
+    }
+    .social-icons a {
+      margin: 0 10px;
+      color: var(--gold);
+      font-size: 20px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .social-icons a:hover {
+      color: #fff;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes footerGlow{
+  from{box-shadow:0 0 10px var(--gold);}
+  to{box-shadow:0 0 30px var(--gold);}
+}
+    @keyframes spaPopup{
+  from{transform:scale(.7);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .services, .pricing, .gallery, .team {
+        flex-direction: column;
+        align-items: center;
+      }
+      header {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popup">
+  <div class="popup">
+    <h2>Exclusive Opening Offer</h2>
+    <p>Get 20% OFF on your first luxury spa booking!</p>
+    <button onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Rim Jhim Spa</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#team">Team</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero" id="home">
+    <h2>Luxury Awaits You</h2>
+    <p>Indulge in the art of relaxation at Rim Jhim Spa , where timeless traditions meet modern wellness. Experience true luxury crafted for your body and soul.</p>
+    <a href="#services" class="btn">Discover Our World</a>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <h2>Our Signature Services</h2>
+    <p class="intro">Explore our range of luxurious spa therapies designed to refresh and restore balance.</p>
+    <div class="services">
+      <div class="card">
+        <h3>Royal Massage</h3>
+        <p>Immerse in a 90-minute massage using warm essential oils that melt away stress.</p>
+      </div>
+      <div class="card">
+        <h3>Glow Facial</h3>
+        <p>Premium skin treatments with herbal extracts for radiant, youthful skin.</p>
+      </div>
+      <div class="card">
+        <h3>Hydro Ritual</h3>
+        <p>Hot stone baths, sauna therapy, and healing mineral soaks for deep relaxation.</p>
+      </div>
+      <div class="card">
+        <h3>Mindful Yoga</h3>
+        <p>Holistic yoga & meditation guided by our certified wellness masters.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section id="philosophy" class="philosophy">
+    <h2>Our Philosophy</h2>
+    <p>At Rim Jhim Spa, we believe wellness is not a luxury, but a necessity. Inspired by ancient healing practices and enhanced by modern science, our treatments focus on complete reservation. Every detail – from the aroma of our oils to the touch of our therapists – is carefully curated to deliver a world-class luxury spa experience.</p>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <h2>Luxury Packages</h2>
+    <p class="intro">Choose from carefully designed spa packages for the ultimate.</p>
+    <div class="pricing">
+      <div class="price-card">
+        <h3>Essential</h3>
+        <p><strong>₹2,499 / session</strong></p>
+        <p>60 min Massage</p>
+        <p>Steam Bath</p>
+        <p>Herbal Tea</p>
+      </div>
+      
+      <div class="price-card">
+        <h3>Royal</h3>
+        <p><strong>₹4,999 / session</strong></p>
+        <p>Massage + Facial</p>
+        <p>Hydro Therapy</p>
+        <p>Yoga Session</p>
+      </div>
+      <div class="price-card">
+        <h3>Elite</h3>
+        <p><strong>₹8,999 / day</strong></p>
+        <p>Full Day Luxury Spa</p>
+        <p>Private Suite</p>
+        <p>Premium Treatments</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <h2>Meet Our Experts</h2>
+    <p class="intro">Our professional team is dedicated to your comfort, wellness, and beauty.</p>
+    <div class="team">
+      <div class="team-member">
+        <img <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde" alt="Skin Specialist">
+        <h4>Krish Vekariya</h4>
+        <p>Senior Massage Therapist</p>
+      </div>
+      <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde" alt="Skin Specialist">
+        <h4>Hiren Boricha</h4>
+        <p>Skin Care Specialist</p>
+      </div>
+      <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6" alt="Yoga Master">
+        <h4>Paras Paramar</h4>
+        <p>Yoga & Meditation Master</p>
+      </div>
+ <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6" alt="Yoga Master">
+        <h4>Rutvik Gohil</h4>
+        <p>Booking Specialist</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <h2>Our Ambience</h2>
+    <p class="intro">Step into a serene world designed with elegance and tranquility.</p>
+    <div class="gallery">
+      <img src="D:\IS PROJECT\rooms.html.png" alt="Spa Room">
+      <img src="D:\IS PROJECT\massage.html.png" alt="Massage">
+      <img src="D:\IS PROJECT\relax.html.png" alt="Relaxation">
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <h2>Book Your Luxury Experience</h2>
+    <p>Email: info@rimjhim.com | Phone: +91-9876543210</p>
+    <form>
+      <input type="text" placeholder="Your Full Name" required>
+      <input type="email" placeholder="Your Email Address" required>
+      <input type="text" placeholder="Preferred Date & Time" required>
+      <textarea rows="5" placeholder="Special Requests"></textarea>
+      <button type="submit">Reserve Now</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Rim Jhim Spa & Wellness | All Rights Reserved</p>
+    <div class="social-icons">
+      <a href="">🌐</a>
+      <a href="#">📘</a>
+      <a href="#">📸</a>
+      <a href="#">🐦</a>
+    </div>
+  </footer>
+<script>
+const popup = document.getElementById("popup");
+
+window.onload = () => {
+  setTimeout(() => {
+    popup.style.display = "flex";
+  }, 1500);
+};
+
+function closePopup(){
+  popup.style.display="none";
+}
+</script>
+
+</body>
+</html>
